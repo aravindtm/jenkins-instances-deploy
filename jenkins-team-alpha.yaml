@@ -1,0 +1,17 @@
+apiVersion: jenkins.platform.io/v1alpha1
+kind: JenkinsInstance
+metadata:
+  name: gitops-jenkins
+  namespace: jenkins-gitops-demo
+spec:
+  name: gitops-jenkins
+  team: team-alpha
+  resources:
+    cpu: "500m"
+    memory: "1Gi"
+    storage: "5Gi"
+  plugins:
+    - kubernetes
+    - git
+    - workflow-aggregator
+    - pipeline-stage-view
